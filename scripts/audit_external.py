@@ -6,7 +6,7 @@ from html.parser import HTMLParser
 from urllib.parse import urlsplit
 
 ROOT = Path(sys.argv[1])
-allowed = {"samuele-bovo.github.io", "www.googletagmanager.com", "www.google-analytics.com"}
+allowed = {"samuele-bovo.github.io"}
 issues = set()
 
 def check(value, path):

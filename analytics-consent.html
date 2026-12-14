@@ -1,0 +1,64 @@
+<style>
+#analytics-banner {position:fixed;bottom:1rem;right:1rem;left:auto;width:min(420px,calc(100% - 2rem));padding:1.3rem;background:white;color:#17324d;border:1px solid #dce5ed;border-radius:8px;box-shadow:0 4px 24px #0002;z-index:2000}
+#analytics-banner[hidden]{display:none}
+#analytics-banner button{margin:.25rem;padding:.5rem .8rem;border:1px solid #17324d;border-radius:4px;background:#17324d;color:white}
+</style>
+<section id="analytics-banner" hidden aria-label="Analytics preferences">
+<h2 style="font-size:1.2rem;margin:0 0 .6rem">Website analytics</h2>
+<p>This website uses optional Google Analytics to understand how visitors discover and use academic content. No analytics script is loaded unless you accept. Your choice does not affect access to the website.</p>
+<button type="button" id="analytics-accept">Accept analytics</button>
+<button type="button" id="analytics-decline">Decline analytics</button>
+<p><a href="/privacy.html">Privacy &amp; Cookie Policy</a></p>
+</section>
+<script>
+(function(){
+  const key = 'academic-analytics-consent-v1';
+  const id = 'G-78L1WXWQMT';
+  const banner = document.getElementById('analytics-banner');
+  let loaded = false;
+  function read(){
+    try {
+      const v = JSON.parse(localStorage.getItem(key));
+      return v && v.until > Date.now() ? v.choice : null;
+    } catch(e){ return null; }
+  }
+  function save(choice){
+    try { localStorage.setItem(key, JSON.stringify({choice,until:Date.now()+180*86400000})); } catch(e){}
+  }
+  function start(){
+    if(loaded) return;
+    loaded = true;
+    window['ga-disable-'+id] = false;
+    window.dataLayer = window.dataLayer || [];
+    window.gtag = function(){window.dataLayer.push(arguments);};
+    window.gtag('consent','default',{analytics_storage:'granted',ad_storage:'denied',ad_user_data:'denied',ad_personalization:'denied'});
+    window.gtag('js',new Date());
+    window.gtag('config',id,{allow_google_signals:false,allow_ad_personalization_signals:false});
+    const s = document.createElement('script');
+    s.async = true;
+    s.src = 'https://www.googletagmanager.com/gtag/js?id='+encodeURIComponent(id);
+    document.head.appendChild(s);
+  }
+  function clearCookies(){
+    document.cookie.split(';').forEach(function(c){
+      const name=c.split('=')[0].trim();
+      if(/^_ga($|_)/.test(name)||name==='_gid'||/^_gat/.test(name)){
+        for(const domain of ['', '; domain='+location.hostname]){
+          document.cookie=name+'=; Max-Age=0; path=/'+domain;
+        }
+      }
+    });
+  }
+  document.getElementById('analytics-accept').onclick=function(){save('accept');banner.hidden=true;start();};
+  document.getElementById('analytics-decline').onclick=function(){
+    save('decline');window['ga-disable-'+id]=true;clearCookies();banner.hidden=true;
+    if(loaded) location.reload();
+  };
+  document.addEventListener('click',function(e){
+    if(e.target.closest('[data-analytics-preferences]')){e.preventDefault();banner.hidden=false;document.getElementById('analytics-accept').focus();}
+  });
+  const choice=read();
+  if(choice==='accept') start();
+  else {window['ga-disable-'+id]=true;clearCookies();if(choice!=='decline')banner.hidden=false;}
+})();
+</script>

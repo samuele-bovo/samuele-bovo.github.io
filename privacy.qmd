@@ -80,8 +80,9 @@ including the storage of cookie consent preferences.
 Google Analytics may use cookies to distinguish
 visitors and measure website interactions.
 
-Analytics cookies are optional and are activated
-only after the visitor has provided consent.
+Analytics cookies are optional. The Google Analytics script is loaded
+only after the visitor has provided consent. The consent preference is
+stored locally in the browser for 180 days.
 
 Visitors may reject analytics cookies without
 affecting access to the academic content.
@@ -92,7 +93,9 @@ Visitors can accept or reject optional cookies
 through the cookie consent interface.
 
 Consent can be withdrawn at any time through
-the cookie preferences available on this website.
+the [analytics preferences](#){data-analytics-preferences="true"} available on this website.
+Withdrawing consent disables analytics, attempts to remove first-party
+analytics cookies and reloads the page without the analytics script.
 
 Cookies can also be managed or deleted through
 the visitor's browser settings.
@@ -141,4 +144,4 @@ This policy may be updated to reflect changes
 in website functionality, analytics services
 or applicable legislation.
 
-Last updated: November 2026.
+Last updated: December 2026.

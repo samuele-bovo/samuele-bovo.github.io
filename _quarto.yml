@@ -11,15 +11,6 @@ website:
   site-url: "https://samuele-bovo.github.io"
   open-graph:
     image: images/og-home.png
-  google-analytics:
-    tracking-id: "G-78L1WXWQMT"
-  cookie-consent:
-    type: express
-    style: simple
-    palette: light
-    language: en
-    privacy-policy-url: privacy.html
-  
   page-footer:
     center: |
       © 2026 Samuele Bovo.
@@ -59,3 +50,5 @@ format:
     link-external-newwindow: true
     include-in-header:
       - file: person.html
+    include-after-body:
+      - file: analytics-consent.html
