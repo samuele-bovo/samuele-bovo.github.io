@@ -51,7 +51,7 @@ website:
 
 format:
   html:
-    theme: cosmo
+    theme: [cosmo, privacy-theme.scss]
     css: styles.css
     toc: false
     page-layout: full
