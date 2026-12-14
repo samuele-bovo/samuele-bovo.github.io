@@ -4,6 +4,7 @@ title: "Research Projects"
 pagetitle: "Research Projects | Samuele Bovo"
 description: "Funded research projects and scientific contributions of Samuele Bovo in animal genomics, phenomics, metabolomics, biodiversity and computational biology."
 toc: false
+html-math-method: plain
 
 listing:
   contents: "projects/*/index.qmd"
